@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# keep the template, ignore real env files
+!.env.example
+
+# local DB backups / test output (may contain personal data)
+/backups/
+/test-results/
+/playwright-report/
