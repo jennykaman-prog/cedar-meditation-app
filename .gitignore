@@ -47,3 +47,6 @@ next-env.d.ts
 /backups/
 /test-results/
 /playwright-report/
+
+# generated narration drafts (review before upload)
+/audio-out/

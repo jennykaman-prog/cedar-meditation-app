@@ -19,6 +19,7 @@
     "migration:check": "tsx scripts/db.ts check",
     "content:import": "tsx scripts/content-import.ts",
     "content:transform": "tsx scripts/transform-capture.ts",
+    "narration": "tsx scripts/generate-narration.ts",
     "admin:grant": "tsx scripts/admin-grant.ts",
     "auth:export": "tsx scripts/auth-migrate.ts export",
     "auth:import": "tsx scripts/auth-migrate.ts import",
