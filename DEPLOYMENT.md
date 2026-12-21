@@ -17,7 +17,7 @@ npm run test:e2e       # builds, then Playwright (installed Google Chrome): desk
 ```
 
 ## B. Using the existing shared Supabase project (current plan)
-**Nothing has been applied to the shared project yet**: an in-tool confirmation for live DDL expired unanswered, and CEDAR's scripts never auto-run against a shared project. To apply (≈5 minutes):
+**Status (checked 2026-12-21): steps 1–4 are already done on the shared project** (schema and tables, `cedar` exposed, buckets, the 8 articles imported and published) and the first admin has been granted. Remaining for a deployment: steps 5 and 7, and adding the redirect URL for each new domain. The steps below are the procedure for a fresh or additional project; CEDAR's scripts never auto-run against a shared project. To apply (≈5 minutes):
 
 1. **Review**: `npm run migration:check` (lint: only `cedar.*` + `cedar-*` buckets) and read `db/cedar/migrations/*.sql`.
 2. **Apply** (pick one):
@@ -27,7 +27,8 @@ npm run test:e2e       # builds, then Playwright (installed Google Chrome): desk
 3. **Expose the schema**: run `db/cedar/operator/expose-schema.sql` (appends `cedar` to the exposed schemas; currently `public,memvoice,admissions,aicoach`). This is the only project-level setting.
 4. **Import content**: `npm run content:import -- --file content/import/cedar-devotions.json --dry-run`, then without `--dry-run`.
 5. **Auth settings (project-wide, so mind other apps)**: Site URL / redirect URLs must *include* `https://<cedar-domain>/auth/callback` (add, do not replace). Keep email confirmation on.
-6. **First admin**: register in the app, then `npm run admin:grant -- --email you@example.org --role admin`.
+6. **First admin**: register in the app, then `npm run admin:grant -- --email you@example.org --role admin` (needs `DATABASE_URL`). Without a direct connection string, an operator with SQL access can instead run `select cedar.grant_role('<auth user id>'::uuid, 'admin'::cedar.app_role);`.
+   Imported articles start as **draft**: publish them in /admin (or set status to `published` on both `meditations` and `meditation_translations`), otherwise Explore is empty.
 7. Set the env vars in Vercel (or `.env.local`), deploy, run the checks in MIGRATION_RUNBOOK.md §8.
 
 Rollback for this step: `DROP SCHEMA cedar CASCADE;` removes only CEDAR (a manual, reviewed statement) plus `delete from storage.buckets where id like 'cedar-%'`.

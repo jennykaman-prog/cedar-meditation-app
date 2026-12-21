@@ -32,8 +32,8 @@ Checklist before announcing audio (use two real phones: iOS Safari + installed P
 - [ ] Airplane mode: streamed audio is **not** available offline (the service worker deliberately never caches audio; offline download is a future feature).
 
 ## Optional: generated narration later
-If CEDAR approves a TTS vendor: store the key in server env (`TTS_PROVIDER`, `TTS_API_KEY` in `.env.example`), generate each file **once** with a reviewed script, listen and correct (Cantonese pronunciation of names/Scripture), upload through the same admin panel as `synthetic`, approve after human review.
-No such integration is implemented, and none is required.
+If CEDAR approves a TTS vendor: store the key in server env (`TTS_PROVIDER`, `TTS_API_KEY`, `TTS_VOICE_ID` in `.env.local`; never in Vercel), generate each file **once**, listen and correct (Cantonese pronunciation of names/Scripture), upload through the same admin panel as `synthetic`, approve after human review.
+`npm run narration -- --id <source_id> --draft` does the ElevenLabs step for **one** article per run and writes `audio-out/<id>.zh-HK.mp3` (gitignored). It skips passages without `text_and_audio` permission unless `--draft` is given, never overwrites an existing file without `--force`, and never uploads or approves anything. The web app itself still never calls a TTS API.
 
 ## Free-tier limits
 50 MB per object, 1 GB storage, 5 GB/month egress (≈ 7,000 five-minute plays at 0.7 MB). If audio becomes popular, serve through a CDN (`NEXT_PUBLIC_MEDIA_BASE_URL`) or move to CEDAR's paid plan.
